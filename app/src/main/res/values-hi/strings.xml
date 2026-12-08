@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_label">Tip Tap एजेंट</string>
+    <string name="accessibility_description">Tip Tap को Uber, Ola, Rapido, Swiggy और Zomato में दाम देखने और जानकारी भरने देता है, सिर्फ़ तब जब आप कहें। यह आख़िरी Book, Confirm या Pay बटन कभी नहीं दबाता: वह हमेशा आप ख़ुद दबाते हैं। कोई भी स्क्रीन का टेक्स्ट फ़ोन से बाहर जाने से पहले फ़ोन नंबर, ईमेल और कोड छिपा दिए जाते हैं।</string>
+
+    <string name="overlay_checking">Tip Tap · %1$s देख रहा है…</string>
+    <string name="overlay_working">Tip Tap काम कर रहा है…</string>
+    <string name="overlay_preparing">Tip Tap · %1$s तैयार कर रहा है…</string>
+    <string name="overlay_stop_description">Tip Tap रोकें</string>
+    <string name="stop">रोकें</string>
+
+    <string name="say_checking">%1$s देख रहा हूँ</string>
+    <string name="say_cheapest">सबसे सस्ता %1$s %2$s है, %3$d रुपये। तैयार कर दूँ?</string>
+    <string name="say_preparing">%1$s तैयार कर रहा हूँ</string>
+    <string name="say_ready">%1$s पर सब तैयार है। जानकारी जाँच लें और आख़िरी बटन ख़ुद दबाएँ।</string>
+
+    <string name="error_service_off">पहले Tip Tap की accessibility सेवा चालू करें।</string>
+    <string name="error_no_key">पहले Settings में अपनी Claude API key डालें।</string>
+    <string name="error_nothing_found">इस बार कोई दाम नहीं पढ़ पाया। क्या हुआ, यह नीचे गतिविधि में देखें।</string>
+    <string name="error_failed">कुछ गड़बड़ हो गई: %1$s</string>
+    <string name="did_not_hear">सुनाई नहीं दिया। माइक दबाकर फिर कोशिश करें।</string>
+    <string name="no_speech">इस फ़ोन पर आवाज़ पहचान उपलब्ध नहीं है। लिखकर बताएँ।</string>
+
+    <string name="settings">सेटिंग्स</string>
+    <string name="headline">आपको क्या चाहिए?</string>
+    <string name="promise">मैं हर ऐप देखता हूँ, सबसे सस्ता ढूँढता हूँ और सब भर देता हूँ। आख़िरी बटन सिर्फ़ आप दबाते हैं।</string>
+    <string name="input_hint">जैसे: एयरपोर्ट के लिए सबसे सस्ती कैब</string>
+    <string name="find_cheapest">सबसे सस्ता ढूँढें</string>
+    <string name="privacy_footer">फ़ोन से कुछ भी बाहर जाने से पहले फ़ोन नंबर, ईमेल और कोड छिपा दिए जाते हैं।</string>
+    <string name="setup_title">पहली डील से पहले दो छोटे क़दम</string>
+    <string name="setup_key">अपनी Claude API key डालें</string>
+    <string name="setup_service">Tip Tap की accessibility सेवा चालू करें</string>
+    <string name="add">डालें</string>
+    <string name="turn_on">चालू करें</string>
+    <string name="speak">बोलें</string>
+    <string name="stop_listening">सुनना बंद करें</string>
+    <string name="example_cab">एयरपोर्ट के लिए सबसे सस्ती कैब</string>
+    <string name="example_food">एक पनीर बिरयानी मंगाओ</string>
+    <string name="example_station">रेलवे स्टेशन के लिए ऑटो</string>
+    <string name="comparing">दाम मिला रहा हूँ</string>
+    <string name="found_n">मिले दाम: %1$d</string>
+    <string name="not_installed">इंस्टॉल नहीं है</string>
+    <string name="cheapest_is">सबसे सस्ता: %2$s पर %1$s</string>
+    <string name="saves">सबसे महँगे विकल्प से %1$s की बचत</string>
+    <string name="say_yes_hint">तैयार करें दबाएँ, या सबसे सस्ते के लिए “हाँ” बोलें।</string>
+    <string name="cheapest_badge">सबसे सस्ता</string>
+    <string name="minutes">%1$d मिनट</string>
+    <string name="set_it_up">तैयार करें</string>
+    <string name="preparing">%1$s · %2$s तैयार कर रहा हूँ…</string>
+    <string name="ready_title">%1$s पर तैयार</string>
+    <string name="ready_body">सब कुछ भर दिया है। वहाँ जानकारी जाँचें और आख़िरी बटन ख़ुद दबाएँ।</string>
+    <string name="done">हो गया</string>
+    <string name="try_again">फिर कोशिश करें</string>
+    <string name="activity">Tip Tap ने क्या किया (%1$d)</string>
+    <string name="hide">छिपाएँ</string>
+    <string name="show">दिखाएँ</string>
+
+    <string name="back">वापस</string>
+    <string name="api_key">Claude API key</string>
+    <string name="api_key_saved">एक key इस फ़ोन पर एन्क्रिप्ट करके रखी है।</string>
+    <string name="api_key_missing">अभी कोई key नहीं है। Tip Tap को सोचने के लिए इसकी ज़रूरत है।</string>
+    <string name="api_key_label">नई key चिपकाएँ</string>
+    <string name="save">सेव करें</string>
+    <string name="remove">हटाएँ</string>
+    <string name="saved">सेव हो गई</string>
+    <string name="get_key">Claude Console से key लें</string>
+    <string name="api_key_note">Key को Android Keystore से एन्क्रिप्ट किया जाता है और सिर्फ़ Claude API से बात करने में इस्तेमाल होती है। यह कहीं और नहीं भेजी जाती।</string>
+    <string name="model">मॉडल</string>
+    <string name="model_best">सबसे अच्छा</string>
+    <string name="model_best_body">Claude Opus 5.5. अनजानी स्क्रीन पर सबसे भरोसेमंद।</string>
+    <string name="model_balanced">संतुलित</string>
+    <string name="model_balanced_body">Claude Sonnet 5.5. तेज़ और सस्ता, फिर भी सावधान।</string>
+    <string name="model_fastest">सबसे तेज़</string>
+    <string name="model_fastest_body">Claude Haiku 5.5. सबसे तेज़ और सस्ता; कभी-कभी भटक सकता है।</string>
+    <string name="language">भाषा</string>
+    <string name="accessibility">Accessibility सेवा</string>
+    <string name="service_on">चालू। Tip Tap सिर्फ़ Uber, Ola, Rapido, Swiggy और Zomato देख सकता है, और कुछ नहीं।</string>
+    <string name="service_off">बंद। जब तक यह चालू नहीं होगी, Tip Tap आपके लिए ऐप नहीं खोल सकता।</string>
+    <string name="open_accessibility">Accessibility सेटिंग्स खोलें</string>
+    <string name="about">जानकारी</string>
+    <string name="about_body">Tip Tap मुफ़्त, ओपन-सोर्स सॉफ़्टवेयर (MIT) है। यह आपके अपने साइन-इन किए ऐप्स में काम करता है और आपके लिए कभी भुगतान नहीं करता।</string>
+    <string name="source_code">GitHub पर सोर्स कोड</string>
+    <string name="version">वर्ज़न %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+name: Support a new app
+description: Ask for Tip Tap to compare prices in another app
+labels: [new-app]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App name and Play Store link
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kind of app
+      options: [Cabs, Food delivery, Groceries, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Where is it popular? Is it often cheaper than the apps Tip Tap already checks?
