@@ -10,7 +10,7 @@
     <string name="stop">रोकें</string>
 
     <string name="say_checking">%1$s देख रहा हूँ</string>
-    <string name="say_cheapest">सबसे सस्ता %1$s %2$s है, %3$d रुपये। तैयार कर दूँ?</string>
+    <string name="say_cheapest">सबसे सस्ता %1$s %2$s है, ₹%3$d में। तैयार कर दूँ?</string>
     <string name="say_preparing">%1$s तैयार कर रहा हूँ</string>
     <string name="say_ready">%1$s पर सब तैयार है। जानकारी जाँच लें और आख़िरी बटन ख़ुद दबाएँ।</string>
 

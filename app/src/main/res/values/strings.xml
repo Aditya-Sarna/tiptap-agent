@@ -13,7 +13,7 @@
 
     <!-- Spoken -->
     <string name="say_checking">Checking %1$s</string>
-    <string name="say_cheapest">Cheapest is %1$s %2$s, %3$d rupees. Shall I set it up?</string>
+    <string name="say_cheapest">Cheapest is %1$s %2$s, at ₹%3$d. Shall I set it up?</string>
     <string name="say_preparing">Setting up %1$s</string>
     <string name="say_ready">Ready on %1$s. Check the details and press the final button yourself.</string>
 

@@ -39,6 +39,9 @@ android {
 
     androidResources { generateLocaleConfig = true }
 
+    // Languages are switched inside the app, so every APK must carry all of them.
+    bundle { language { enableSplit = false } }
+
     lint {
         abortOnError = true
         warningsAsErrors = false
