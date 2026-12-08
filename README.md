@@ -1,62 +1,114 @@
+<div align="center">
+
 # Tip Tap
 
-**Say what you want. Tip Tap checks every app, finds the cheapest deal and fills it all in. You only press Pay.**
+**Say what you want. Tip Tap checks every app, finds the cheapest deal and fills it all in.<br>You only press the last button.**
 
-> "Cheapest cab to the airport"
-> → checks Uber, Ola and Rapido → "Rapido Auto is ₹142, the cheapest. Set it up?" → "Yes"
-> → opens Rapido with the ride selected → **you press Book.**
+[![CI](https://github.com/Aditya-Sarna/tiptap-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditya-Sarna/tiptap-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+![Languages](https://img.shields.io/badge/speaks-English%20%7C%20हिन्दी-orange)
 
-Tip Tap is an open-source Android voice agent. It uses Android's Accessibility Service to work inside
-the apps already on your phone, signed in as you, so it sees the real prices, including surge and offers.
-Claude reads each screen and decides what to tap next.
+</div>
+
+> 🗣️ *"Cheapest cab to the airport"*
+>
+> Tip Tap opens **Uber**, **Ola** and **Rapido** one after another, reads the real fares in your own accounts,
+> and says: *"Cheapest is Rapido Auto, 142 rupees. Shall I set it up?"*
+>
+> 🗣️ *"Yes"*
+>
+> Rapido opens with the ride selected and everything filled in. **You press Book.**
+
+Same for food: *"Order a paneer biryani"* compares the **final cart total** on Swiggy and Zomato, fees and taxes included.
 
 ## Why
 
-Comparing cab and food prices means opening three or four apps and typing the same thing into each.
-For many people, including older users and first-time smartphone users, that is hard enough that they
-just pay whatever the first app says. Tip Tap does the tapping for them.
+Saving ₹50 on a ride means opening three apps and typing the same address three times. Most people don't bother,
+and people who find phones hard, like many parents and grandparents, can't. Tip Tap does the tapping, in English or Hindi,
+and leaves the one decision that matters to you.
 
-## Safety first
+## What makes it different
 
-- **It never pays.** `SafetyGuard` blocks every book, confirm, request and pay button in code, whatever the model says.
-  You always press the final button yourself.
-- **It only sees the apps it supports.** The accessibility service is limited to Uber, Ola, Rapido, Swiggy and Zomato.
-- **No passwords.** If an app asks for a login or OTP, Tip Tap stops and tells you.
-- Screen contents of those apps are sent to the Claude API while a task runs. Nothing is stored by Tip Tap.
-
-## Status: early prototype
-
-| Works on paper (needs testing on real phones) | Not done yet |
+| | |
 |---|---|
-| Cab fare comparison across Uber, Ola, Rapido | Hindi / regional languages |
-| Food comparison by final cart total on Swiggy, Zomato | Floating progress bubble |
-| Prefill the chosen option, stop before payment | Cleaning up carts left behind |
-| Voice in, spoken replies, voice "yes" to confirm | Speed: one model call per step, about 1 minute per app |
+| 🛑 **It never pays** | Every tap passes through [`SafetyGuard`](app/src/main/java/club/tiptap/agent/core/SafetyGuard.kt), which blocks Book, Confirm, Request, Pay and Place-order buttons in code, whatever the AI says. The phone checks again before it taps. |
+| 🔒 **Private by default** | Phone numbers, emails, OTPs and card numbers are [masked on the phone](app/src/main/java/club/tiptap/agent/core/Redactor.kt) before any screen text is sent. Login, OTP and captcha screens are detected without the AI and handed back to you. |
+| 👀 **Always visible** | While Tip Tap works, a bubble floats over the other apps: *"Tip Tap · checking Ola… Stop"*. One tap takes control back. |
+| 🎯 **Real prices** | It works inside your own signed-in apps, so it sees surge pricing, your offers and your saved places, not a scraped estimate. |
+| 🇮🇳 **Speaks your language** | Voice in and out, English and हिन्दी, with "haan" accepted as yes. |
+| 🔑 **Your key, encrypted** | Bring your own Claude API key. It is encrypted with the Android Keystore and excluded from backups. |
 
 ## How it works
 
+```mermaid
+flowchart LR
+    V["🎤 Voice / text"] --> O["DealOrchestrator"]
+    O -->|for each app| L["AgentLoop"]
+    L -->|screen, masked| B["Claude"]
+    B -->|tap / type / scroll| G{"SafetyGuard"}
+    G -->|allowed| D["Accessibility service"]
+    G -->|book / pay| X["Blocked"]
+    D -->|new screen| L
+    L -->|prices| O
+    O -->|cheapest| U["You choose"]
+    U --> P["Prefill, stop before payment"]
 ```
-🎤 voice / text ─► DealAgent ─► for each app:
-                                  AppAgent loop:
-                                    screen as numbered elements ─► Claude ─► tap / type / scroll
-                                    (SafetyGuard checks every tap)
-                                  ─► report_options(prices)
-                   sort by price ─► you pick ─► AppAgent prefills ─► stops before payment ✋
+
+The agent sees each screen as a numbered list of elements, e.g. `[7] button "Auto ₹142" (tap)`, and picks one action per step.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+
+```
+app/src/main/java/club/tiptap/agent/
+├── core/     Pure Kotlin, no Android: agent loop, safety, privacy, prompts, orchestration (unit-tested)
+├── llm/      Claude Messages API brain (prompt caching, refusal fallback)
+├── device/   Accessibility service, screen reading, taps, floating Stop bubble
+├── data/     Settings with Keystore-encrypted API key
+├── voice/    Speech in, speech out
+└── ui/       Jetpack Compose screens, Material 3, English + Hindi
 ```
 
-## Run it
+## Try it
 
-See [CONTRIBUTING.md](CONTRIBUTING.md#run-it-first). In short: open in Android Studio, put
-`ANTHROPIC_API_KEY=...` in `local.properties`, run on a phone, turn on the accessibility service.
+**Install:** download the latest APK from [Releases](https://github.com/Aditya-Sarna/tiptap-agent/releases) (Android 8 or newer).
 
-The API key is built into the app, which is fine for running it on your own phone. Don't publish an APK
-with your key inside; a shared build would need a small backend that holds the key.
+1. Open Tip Tap → **Settings** → paste a [Claude API key](https://console.anthropic.com/).
+2. Tap **Turn on** to enable the Tip Tap accessibility service.
+3. Make sure you're signed in to the apps you want compared.
+4. Tap the mic and say *"cheapest cab to the railway station"*.
 
-## A note on app terms
+**Build from source:** open the project in Android Studio, or run
 
-Tip Tap acts on your behalf, in your own signed-in apps, and leaves the final decision to you.
-Some apps' terms restrict automated use. It is a personal-use research prototype: use it on your own accounts,
-at your own judgement, and don't use it for scraping or at scale.
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
+## Status
+
+Tip Tap is an early **v0.2** prototype. The core logic is unit-tested, and every push is built and tested in CI. It has not yet been
+tested widely on real phones and app versions, and the apps it drives change their screens often. Expect it to
+get lost sometimes. When it does, the activity log in the app shows exactly what it tried.
+
+| Works | Next |
+|---|---|
+| Cab comparison: Uber, Ola, Rapido | Faster: replay known screens without asking the model |
+| Food comparison by final cart total: Swiggy, Zomato | Clean up carts left in apps that weren't chosen |
+| Prefill the chosen option, stop before payment | More apps: Namma Yatri, Zepto, Blinkit |
+| Voice in/out, English and Hindi | More Indian languages |
+| Login / OTP / captcha hand-off, privacy masking | Tested on a wide range of phones |
+
+See the [open issues](https://github.com/Aditya-Sarna/tiptap-agent/issues) for the full roadmap.
+
+## Contributing
+
+Contributions are very welcome, especially testing on your phone and reporting what broke.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [`good first issue`](https://github.com/Aditya-Sarna/tiptap-agent/labels/good%20first%20issue) label.
+
+## Responsible use
+
+Tip Tap acts for you, in your own accounts, and you always make the final decision. Some apps' terms restrict automated use.
+Tip Tap is a personal assistant, not a scraper: use it on your own accounts, at a human pace, at your own judgement.
+See [PRIVACY.md](PRIVACY.md) for exactly what leaves your phone, and [SECURITY.md](SECURITY.md) to report a problem.
 
 ## License
 
