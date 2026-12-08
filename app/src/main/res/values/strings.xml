@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Tip Tap</string>
+    <string name="accessibility_label">Tip Tap agent</string>
+    <string name="accessibility_description">Lets Tip Tap read prices and fill in details inside Uber, Ola, Rapido, Swiggy and Zomato when you ask it to. It never taps the final Book, Confirm or Pay button: you always do that yourself.</string>
+</resources>
